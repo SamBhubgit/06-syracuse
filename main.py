@@ -2,10 +2,17 @@
 
 
 # imports
+"""
+Ce programme créé une liste de syracuse et trouve son temps de vol(tv),
+son temps de vol en altitude(tva) et son altitude maximale(am)
+"""
 from plotly.graph_objects import Scatter, Figure
 
 ### NE PAS MODIFIER ###
 def syr_plot(lsyr):
+    """
+    Créé un graphique représentant la suite de syracuse
+    """
     title = "Syracuse" + " (n = " + str(lsyr[0]) + " )"
     fig = Figure({  'layout':   { 'title': {'text': title},
                                 'xaxis': {'title': {'text':"x"}},
@@ -14,12 +21,11 @@ def syr_plot(lsyr):
                 }
     )
 
-    x = [ i for i in range(len(lsyr)) ]
+    x = list(range(len(lsyr)))
     t = Scatter(x=x, y=lsyr, mode="lines+markers", marker_color = "blue")
     fig.add_trace(t)
     fig.show()
     # fig.write_html('fig.html', include_plotlyjs='cdn')
-    return None
 #######################
 
 def syracuse_l(n):
@@ -31,9 +37,15 @@ def syracuse_l(n):
     Returns:
         list: la suite de Syracuse de source n
     """
-
-    # votre code ici 
-    l = [ ]
+    if n<1:
+        return False
+    l = [n]
+    while n!=1:
+        if n%2==0:
+            n=n//2
+        else:
+            n=n*3+1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
@@ -45,11 +57,7 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
-    # votre code ici
-
-    n = 0
-    return n
+    return len(l)-1
 
 def temps_de_vol_en_altitude(l):
     """Retourne le temps de vol en altitude d'une suite de Syracuse
@@ -60,11 +68,10 @@ def temps_de_vol_en_altitude(l):
     Returns:
         int: le temps de vol en altitude
     """
-
-    # votre code ici
-
-    n = 0
-    return n
+    for i in range(1,len(l)):
+        if l[i]<l[0]:
+            return i-1
+    return len(l)-1
 
 
 def altitude_maximale(l):
@@ -76,18 +83,21 @@ def altitude_maximale(l):
     Returns:
         int: l'altitude maximale
     """
-    
-    # votre code ici
-    
-    n = 0
-    return n
+    alt_max=l[0]
+    for i in range(1,len(l)):
+        if l[i]>alt_max:
+            alt_max=l[i]
+    return alt_max
 
 
 #### Fonction principale
 
 
 def main():
-
+    """
+    Teste les fonctions syracuse_l, temps_de_vol,
+     temps_de_vol_en_altitude et altitude_maximale avec plusieurs exemples.
+    """
     # vos appels à la fonction secondaire ici
     lsyr = syracuse_l(15)
     syr_plot(lsyr)
